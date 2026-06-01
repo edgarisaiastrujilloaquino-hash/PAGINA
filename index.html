@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nimbus WeatherData</title>
+
+<style>
+:root {
+    --primary: #0d6efd;
+    --secondary: #25c2ff;
+    --dark-blue: #073b63;
+    --footer-bg: #04233d;
+    --bg-gradient: linear-gradient(135deg, #eef9ff, #f3f5f8);
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --card-shadow: 0 12px 40px rgba(7, 59, 99, 0.08);
+    --radius-lg: 24px;
+    --radius-sm: 14px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: #333;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+}
+
+header img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.05));
+}
+
+/* ===== NAVEGACIÓN (Sticky & Glass) ===== */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(7, 59, 99, 0.95);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 10px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+nav a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: white;
+    background: rgba(37, 194, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    text-align: center;
+    padding: 100px 20px 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.hero h2 {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--dark-blue);
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+}
+
+.hero p {
+    font-size: 22px;
+    color: #556b83;
+    font-weight: 400;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* ===== GRID Y CONTENEDORES ===== */
+.section {
+    padding: 80px 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    color: var(--dark-blue);
+    margin-bottom: 50px;
+    font-weight: 800;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    margin: 12px auto 0;
+}
+
+/* ===== SECCIONES BIFOCALES (Objetivo, Misión...) ===== */
+.card-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 30px;
+}
+
+/* ===== GRID MULTI-COLUMNAS (FODA, Organización, Marketing) ===== */
+.card-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* ===== TARJETAS PREMIUM ===== */
+.info-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(6px);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.info-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    opacity: 0.8;
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(7, 59, 99, 0.15);
+    background: #ffffff;
+}
+
+.info-card h3 {
+    color: var(--dark-blue);
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-card p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Separación interna cuando hay más de un párrafo */
+.info-card p + p {
+    margin-top: 12px;
+}
+
+/* ===== COLORES ADAPTATIVOS PARA FODA ===== */
+#foda .info-card:nth-child(1)::before { background: #2ecc71; } /* Fortalezas */
+#foda .info-card:nth-child(2)::before { background: #3498db; } /* Oportunidades */
+#foda .info-card:nth-child(3)::before { background: #e67e22; } /* Debilidades */
+#foda .info-card:nth-child(4)::before { background: #e74c3c; } /* Amenazas */
+
+/* ===== FOOTER ===== */
+footer {
+    background: var(--footer-bg);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    margin-top: 100px;
+    position: relative;
+}
+
+footer h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+footer p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 15px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .card-grid-2, .card-grid-3 {
+        grid-template-columns: 1fr;
+    }
+    .hero h2 {
+        font-size: 38px;
+    }
+    nav {
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding: 10px;
+    }
+    nav a {
+        padding: 10px 15px;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.jpg" alt="Logo">
+</header>
+
+<nav>
+    <a href="#objetivo">Objetivo</a>
+    <a href="#mision">Misión</a>
+    <a href="#valores">Valores</a>
+    <a href="#foda">FODA</a>
+    <a href="#organizacion">Organización</a>
+    <a href="#marketing">Marketing</a>
+</nav>
+
+<section class="hero">
+    <h2>🌦 Monitoreo Climático Inteligente</h2>
+    <p>
+        Nimbus WeatherData es una estación meteorológica inteligente basada en ESP32 capaz de medir, procesar y transmitir variables ambientales críticas en tiempo real.
+    </p>
+</section>
+
+<section class="section" id="objetivo">
+    <h2 class="section-title">🎯 Objetivo</h2>
+    <div class="card-grid-2">
+        <div class="info-card">
+            <h3>🌎 Proyecto Inteligente</h3>
+            <p>Diseñar, construir e implementar una estación meteorológica inteligente utilizando ESP32 capaz de medir y transmitir variables ambientales en tiempo real.</p>
+            <p>El sistema monitorea temperatura, humedad, presión atmosférica, calidad del aire, velocidad del viento y lluvia.</p>
+        </div>
+        <div class="info-card">
+            <h3>📡 Conectividad</h3>
+            <p>La plataforma contará con conectividad inalámbrica para visualizar datos desde páginas web o aplicaciones móviles.</p>
+            <p>La información ayudará al análisis climático, agricultura y educación tecnológica.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="mision">
+    <h2 class="section-title">🚀 Misión y Visión</h2>
+    <div class="card-grid-2">
+        <div class="info-card">
+            <h3>🌍 Misión</h3>
+            <p>Empoderar a los usuarios mediante datos climáticos precisos, ofreciendo tecnología meteorológica confiable, fácil de instalar y altamente conectada.</p>
+        </div>
+        <div class="info-card">
+            <h3>☁ Visión</h3>
+            <p>Convertirnos en una referencia internacional en micro-monitoreo climático, creando una red de estaciones meteorológicas interconectadas.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="valores">
+    <h2 class="section-title">💎 Valores Corporativos</h2>
+    <div class="card-grid-3">
+        <div class="info-card">
+            <h3>📡 Precisión</h3>
+            <p>Los sensores proporcionan datos exactos y confiables.</p>
+        </div>
+        <div class="info-card">
+            <h3>☁ Transparencia</h3>
+            <p>Operamos con claridad en tecnología y relación con usuarios.</p>
+        </div>
+        <div class="info-card">
+            <h3>⚡ Adaptabilidad</h3>
+            <p>Innovamos para resistir condiciones climáticas extremas.</p>
+        </div>
+        <div class="info-card">
+            <h3>🌐 Sincronía Digital</h3>
+            <p>La información debe ser rápida, segura y accesible.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="foda">
+    <h2 class="section-title">📊 Análisis FODA</h2>
+    <div class="card-grid-3">
+        <div class="info-card">
+            <h3>💪 Fortalezas</h3>
+            <p>Diseño innovador, sensores eficientes y datos en tiempo real.</p>
+        </div>
+        <div class="info-card">
+            <h3>📈 Oportunidades</h3>
+            <p>Crecimiento del IoT, agricultura inteligente y conciencia ambiental.</p>
+        </div>
+        <div class="info-card">
+            <h3>⚠ Debilidades</h3>
+            <p>Marca nueva y dependencia de proveedores externos.</p>
+        </div>
+        <div class="info-card">
+            <h3>🌩 Amenazas</h3>
+            <p>Competencia tecnológica y condiciones climáticas extremas.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="organizacion">
+    <h2 class="section-title">🏢 Organización</h2>
+    <div class="card-grid-3">
+        <div class="info-card">
+            <h3>💻 Programación</h3>
+            <p>Desarrollo del código ESP32 y transmisión de datos.</p>
+        </div>
+        <div class="info-card">
+            <h3>🔌 Electrónica</h3>
+            <p>Conexión de sensores y ensamblaje de circuitos.</p>
+        </div>
+        <div class="info-card">
+            <h3>🎨 Diseño</h3>
+            <p>Estructura visual y protección de componentes.</p>
+        </div>
+        <div class="info-card">
+            <h3>🌐 Desarrollo Web</h3>
+            <p>Visualización de datos mediante páginas y apps.</p>
+        </div>
+        <div class="info-card">
+            <h3>🔬 Investigación</h3>
+            <p>Análisis climático y recopilación de información.</p>
+        </div>
+        <div class="info-card">
+            <h3>🎤 Presentación</h3>
+            <p>Material visual y exposición del proyecto.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="marketing">
+    <h2 class="section-title">📢 Marketing</h2>
+    <div class="card-grid-3">
+        <div class="info-card">
+            <h3>📱 Redes Sociales</h3>
+            <p>Contenido en TikTok, Instagram y Facebook.</p>
+        </div>
+        <div class="info-card">
+            <h3>🌍 Página Web</h3>
+            <p>Visualización de datos meteorológicos en tiempo real.</p>
+        </div>
+        <div class="info-card">
+            <h3>🏫 Ferias Tecnológicas</h3>
+            <p>Presentación en eventos científicos y tecnológicos.</p>
+        </div>
+        <div class="info-card">
+            <h3>🎥 Videos</h3>
+            <p>Explicación del proceso de construcción y resultados.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h2>Nimbus WeatherData © 2026</h2>
+    <p>Estación Meteorológica Inteligente con ESP32</p>
+</footer>
+
+</body>
+</html>
